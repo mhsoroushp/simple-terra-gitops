@@ -8,11 +8,11 @@ terraform {
   }
 
   backend "s3" {
-    bucket         = "terraform-state-1795533974"
-    key            = "aws-terra-gitops-prod/prod/terraform.tfstate"
-    region         = "eu-central-2"
-    use_lockfile  = "true"
-    encrypt        = true
+    bucket       = "terraform-state-1795533974"
+    key          = "aws-terra-gitops-prod/prod/terraform.tfstate"
+    region       = "eu-central-2"
+    use_lockfile = "true"
+    encrypt      = true
   }
 }
 
@@ -24,7 +24,7 @@ resource "aws_s3_bucket" "demo" {
   bucket = "my-org-demo-bucket-123445678906544"
 
   tags = {
-    Name = "github test bucket"
+    Name        = "github test bucket"
     Environment = "NULL"
   }
 }
