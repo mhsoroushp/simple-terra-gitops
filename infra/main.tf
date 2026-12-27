@@ -28,3 +28,12 @@ resource "aws_s3_bucket" "demo" {
     Environment = "NULL"
   }
 }
+
+resource "aws_s3_bucket" "demo" {
+  bucket = "my-org-demo-bucket-1234456789065445555"
+
+  tags = {
+    Name = "github test bucket555"
+    Environment = "NULL"
+  }
+}
