@@ -34,12 +34,12 @@ jobs:
 
       - name: Validate AWS Region
         run: |
-          if [[ "$AWS_REGION" != "eu-central-2" ]]; then
+          if [[ "$AWS-REGION" != "eu-central-2" ]]; then
             echo "::error::Invalid AWS region: $AWS_REGION"
             exit 1
           fi
 
-          echo "Deploying infrastructure to: $AWS_REGION"
+          echo "Deploying infrastructure to: $AWS-REGION"
 
 
       - name: Configure AWS Cred. with OIDC
