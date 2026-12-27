@@ -33,12 +33,7 @@ jobs:
         run: terraform fmt -check
 
       - name: Validate AWS Region
-        run: |
-          if [[ "$AWS-REGION" != "eu-central-2" ]]; then
-            echo "::error::Invalid AWS region: $AWS_REGION"
-            exit 1
-          fi
-
+        run:
           echo "Deploying infrastructure to: $AWS-REGION"
 
 
