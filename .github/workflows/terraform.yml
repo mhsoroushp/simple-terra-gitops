@@ -32,12 +32,24 @@ jobs:
       - name: Terraform Format
         run: terraform fmt -check
 
+      - name: Validate AWS Region
+        run: |
+          if [[ "$AWS_REGION" != "eu-central-2" ]]; then
+            echo "::error::Invalid AWS region: $AWS_REGION"
+            exit 1
+          fi
+
+          echo "Deploying infrastructure to: $AWS_REGION"
+
 
       - name: Configure AWS Cred. with OIDC
         uses: aws-actions/configure-aws-credentials@v6.3.3
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS-REGION }}
+
+      - name: Verify AWS Identity
+        run: aws sts get-caller-identity
 
       - run: terraform init -input=false
       - run: terraform validate
