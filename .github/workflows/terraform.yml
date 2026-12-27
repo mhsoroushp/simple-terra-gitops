@@ -15,7 +15,7 @@ defaults:
     working-directory: infra
 
 env:
-  aws-region: eu-central-2
+  AWS-REGION: eu-central-2
 
 jobs:
   plan:
@@ -26,8 +26,18 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.10.5
-          
+
+      - name: Terraform Format
       - run: terraform fmt -check
+
+
+      - name: Configure AWS Cred. with OIDC
+      - uses: aws-actions/configure-aws-credentials@v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: $AWS-REGION
+
+
       - run: terraform init -input=false
       - run: terraform validate
       - run: terraform plan -input=false -lock=false
