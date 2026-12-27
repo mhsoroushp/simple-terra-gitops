@@ -13,5 +13,10 @@ provider "aws" {
 }
 
 resource "aws_s3_bucket" "demo" {
-  bucket = "my-org-demo-CHANGE-ME"
+  bucket = "my-org-demo-bucket-123445678906544"
+
+  tags = {
+    Name = "github test bucket"
+    Environment = "NULL"
+  }
 }
