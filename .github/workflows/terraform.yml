@@ -33,9 +33,9 @@ jobs:
 
       - name: Configure AWS Cred. with OIDC
         uses: aws-actions/configure-aws-credentials@v6.3.3
-          with:
-            role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-            aws-region: $AWS-REGION
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: $AWS-REGION
 
       - run: terraform init -input=false
       - run: terraform validate
