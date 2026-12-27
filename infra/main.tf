@@ -29,7 +29,7 @@ resource "aws_s3_bucket" "demo" {
   }
 }
 
-resource "aws_s3_bucket" "demo" {
+resource "aws_s3_bucket" "demo1" {
   bucket = "my-org-demo-bucket-1234456789065445555"
 
   tags = {
