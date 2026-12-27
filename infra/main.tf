@@ -6,6 +6,14 @@ terraform {
       version = "~> 6.0"
     }
   }
+
+  backend "s3" {
+    bucket         = "terraform-state-1795533974"
+    key            = "aws-terra-gitops-prod/prod/terraform.tfstate"
+    region         = "eu-central-2"
+    use_lockfile  = "true"
+    encrypt        = true
+  }
 }
 
 provider "aws" {
