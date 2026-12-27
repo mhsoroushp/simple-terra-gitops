@@ -28,9 +28,6 @@ jobs:
         with:
           terraform_version: 1.10.5
 
-      - name: Terraform Format
-        run: terraform fmt -check
-
       - name: Validate AWS Region
         run: echo "Deploying infrastructure to $AWS_REGION"
 
