@@ -33,8 +33,7 @@ jobs:
         run: terraform fmt -check
 
       - name: Validate AWS Region
-        run:
-          echo "Deploying infrastructure to: $AWS-REGION"
+        run: echo "Deploying infrastructure to $AWS-REGION"
 
 
       - name: Configure AWS Cred. with OIDC
